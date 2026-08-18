@@ -4,6 +4,7 @@ import { Silkscreen } from "next/font/google";
 import { AppProvider } from "@/lib/store";
 import { ThemeProvider } from "@/lib/theme";
 import { AppShell } from "@/components/AppShell";
+import { PageTransition } from "@/components/PageTransition";
 import "./globals.css";
 
 const silkscreen = Silkscreen({ weight: ["400", "700"], subsets: ["latin"], variable: "--font-silkscreen", display: "swap" });
@@ -32,7 +33,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className={`min-h-screen antialiased ${GeistSans.variable} ${silkscreen.variable}`}>
         <ThemeProvider>
           <AppProvider>
-            <AppShell>{children}</AppShell>
+            <PageTransition>
+              <AppShell>{children}</AppShell>
+            </PageTransition>
           </AppProvider>
         </ThemeProvider>
       </body>

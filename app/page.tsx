@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { HeroCanvas } from "@/components/landing/HeroCanvas";
+import { CinematicNav } from "@/components/landing/CinematicNav";
 import { Button, Card, Chip, SectionLabel, Reveal } from "@/components/ui";
 import { LESSONS } from "@/data/lessons";
 import { PROBLEMS } from "@/data/problems";
@@ -8,8 +9,8 @@ import { ROADMAP } from "@/data/curriculum";
 import { COMPANIES } from "@/data/companies";
 import { CHEAT_SHEETS } from "@/data/cheatsheets";
 import {
-  ArrowRight, Bot, Brain, Building2, CheckCircle2, Code2, Flame, Github, GraduationCap,
-  LineChart, Play, Shapes, Sparkles, Star, StickyNote, TerminalSquare, Twitter, Youtube
+  ArrowRight, Bot, Brain, CheckCircle2, Code2, Github, GraduationCap,
+  Play, Shapes, Star, TerminalSquare, Twitter, Youtube
 } from "lucide-react";
 
 export default function LandingPage() {
@@ -29,74 +30,108 @@ export default function LandingPage() {
   );
 }
 
-// ---------------- Hero ----------------
+// ---------------- Hero (cinematic, full viewport) ----------------
 
 function HeroSection() {
   return (
-    <section className="relative overflow-hidden">
-      <div className="bg-grid absolute inset-0" aria-hidden />
-      <div className="bg-radial-glow absolute inset-0" aria-hidden />
-      <div className="relative mx-auto max-w-7xl px-4 pb-20 pt-16 sm:px-6 sm:pt-24">
-        <div className="grid items-center gap-12 lg:grid-cols-2">
-          <div className="animate-fade-up">
-            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-accent-500/30 bg-accent-500/10 px-3.5 py-1.5 text-[13px] font-semibold text-accent-600 dark:text-accent-300">
-              <Sparkles size={14} />
-              310+ curated problems · AI mentor · visualizer
-            </div>
-            <h1 className="text-balance text-4xl font-extrabold leading-[1.08] tracking-tight text-ink-900 dark:text-white sm:text-5xl lg:text-6xl">
+    <section className="relative flex min-h-screen w-full flex-col overflow-x-clip bg-[#050505] text-white">
+      {/* Cinematic background — the visual identity itself, no overlay gradient. */}
+      <div className="absolute inset-0" aria-hidden>
+        <HeroCanvas className="h-full w-full opacity-75" />
+        <div className="absolute -top-32 left-1/4 h-[480px] w-[720px] rounded-full bg-accent-500/10 blur-[150px]" />
+        <div className="absolute -bottom-24 right-0 h-[420px] w-[520px] rounded-full bg-violet-600/10 blur-[130px]" />
+        {/* short bottom fade to hand off to the page background */}
+        <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#050505] to-transparent" />
+      </div>
+
+      <CinematicNav />
+
+      {/* Bottom-anchored hero content */}
+      <div className="relative mt-auto w-full px-5 pb-8 pt-28 sm:px-8 sm:pb-12 lg:px-12 lg:pb-16">
+        <div className="flex flex-col gap-6 sm:gap-8 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-2xl animate-fade-up">
+            <h1 className="text-balance text-3xl font-semibold leading-[1.1] tracking-tight text-white sm:text-4xl lg:text-[3.5rem]">
               Master Python.
               <br />
-              Think in <span className="text-gradient">Algorithms.</span>
+              Think in{" "}
+              <span className="bg-gradient-to-r from-[#93ABFF] to-[#C9B8FF] bg-clip-text text-transparent">Algorithms.</span>
               <br />
               Crack DSA Interviews.
             </h1>
-            <p className="mt-5 max-w-lg text-balance text-[15px] leading-relaxed text-ink-500 dark:text-ink-300 sm:text-base">
-              Learn Python and Data Structures & Algorithms through interactive lessons, visualizations, AI guidance, coding practice and personalized interview preparation — one connected journey.
+            <p className="mt-5 max-w-xl text-sm leading-relaxed text-white/65 sm:text-base">
+              Learn Python and Data Structures & Algorithms through interactive lessons, visualizations, AI guidance, coding practice and personalized interview preparation.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <Link href="/dashboard">
-                <Button size="lg">
-                  Start Learning <ArrowRight size={16} />
-                </Button>
+              <Link
+                href="/dashboard"
+                className="group inline-flex items-center gap-2 rounded-full px-6 py-3 font-medium text-white transition-all duration-200 hover:scale-[1.02] hover:opacity-90"
+                style={{ background: "linear-gradient(to bottom, #2B2B2B, #101010)" }}
+              >
+                Start Learning
+                <ArrowRight size={15} className="transition-transform duration-200 group-hover:translate-x-0.5" />
               </Link>
-              <Link href="/roadmap">
-                <Button size="lg" variant="secondary">
-                  <MapIcon /> Explore DSA Roadmap
-                </Button>
+              <Link
+                href="/roadmap"
+                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-6 py-3 font-medium text-white/90 backdrop-blur transition-all duration-200 hover:bg-white/10 hover:text-white"
+              >
+                Explore DSA Roadmap
               </Link>
             </div>
-            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-[13px] text-ink-400">
-              <span className="flex items-center gap-1.5"><CheckCircle2 size={14} className="text-success-500" /> No credit card</span>
-              <span className="flex items-center gap-1.5"><CheckCircle2 size={14} className="text-success-500" /> Runs in your browser</span>
-              <span className="flex items-center gap-1.5"><CheckCircle2 size={14} className="text-success-500" /> Beginner → Interview</span>
+            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 text-[12.5px] text-white/45">
+              <span className="flex items-center gap-1.5"><CheckCircle2 size={13} className="text-emerald-400" /> No credit card</span>
+              <span className="flex items-center gap-1.5"><CheckCircle2 size={13} className="text-emerald-400" /> Runs in your browser</span>
+              <span className="flex items-center gap-1.5"><CheckCircle2 size={13} className="text-emerald-400" /> Beginner → Interview</span>
             </div>
           </div>
-          <div className="relative animate-blur-in [animation-delay:200ms]">
-            <div className="relative h-[380px] overflow-hidden rounded-3xl border border-ink-200/70 dark:border-ink-700/70 bg-ink-900/40 backdrop-blur-sm sm:h-[440px]">
-              <HeroCanvas className="h-full w-full" />
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-ink-900/80 to-transparent" />
-              <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between rounded-2xl border border-white/10 bg-white/5 px-4 py-3 backdrop-blur-xl">
-                <div className="flex items-center gap-3">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-accent-500 to-violet-600 text-white"><Bot size={18} /></div>
-                  <div>
-                    <p className="text-[13px] font-semibold text-white">DSA Mentor</p>
-                    <p className="text-[11px] text-white/60">Try it: explain binary search like I'm 10</p>
+
+          {/* Two glass cards — statistics + AI mentor */}
+          <div className="grid w-full max-w-xl gap-4 sm:grid-cols-2 lg:w-[540px]">
+            <div className="animate-card-in rounded-2xl border border-white/10 bg-white/10 p-5 backdrop-blur-lg [animation-delay:120ms] sm:p-6">
+              <p className="font-stats text-5xl text-white">310+</p>
+              <p className="mt-2.5 text-[13px] leading-relaxed text-white/60">
+                Curated DSA problems from fundamentals to advanced interview preparation.
+              </p>
+              <div className="mt-5 flex flex-col gap-2.5">
+                {[["Python", 42], ["DSA", 27], ["Patterns", 86], ["Interview", 54]].map(([label, v]) => (
+                  <div key={label} className="flex items-center gap-3">
+                    <span className="w-[68px] text-[10.5px] font-medium uppercase tracking-wider text-white/50">{label}</span>
+                    <div className="h-1 flex-1 overflow-hidden rounded-full bg-white/10">
+                      <div
+                        className="h-full rounded-full bg-gradient-to-r from-[#5B7CF9] to-[#9779FA]"
+                        style={{ width: `${v}%` }}
+                      />
+                    </div>
                   </div>
-                </div>
-                <span className="flex items-center gap-1.5 text-[11px] font-medium text-success-300">
-                  <span className="h-1.5 w-1.5 rounded-full bg-success-400 animate-pulse-soft" /> online
-                </span>
+                ))}
               </div>
+            </div>
+
+            <div className="relative overflow-hidden animate-card-in rounded-2xl border border-white/10 bg-white/10 p-5 backdrop-blur-lg [animation-delay:260ms] sm:p-6">
+              {/* glowing AI orb — subtle float */}
+              <div className="absolute -right-6 -top-6 h-24 w-24 animate-float-orb" aria-hidden>
+                <div className="h-full w-full rounded-full bg-[radial-gradient(circle_at_35%_35%,rgba(173,148,252,0.9),rgba(124,58,237,0.5)_55%,transparent_75%)]" />
+              </div>
+              <div className="relative flex items-center gap-3">
+                <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/10 font-stats text-[11px] font-bold text-white">
+                  AI
+                </div>
+                <div>
+                  <p className="text-[14px] font-semibold text-white">DSA Mentor</p>
+                  <p className="text-[11px] text-white/45">Always on · teaches, never spoils</p>
+                </div>
+              </div>
+              <p className="relative mt-4 text-[15px] font-medium leading-snug text-white">
+                “Learn the reasoning, not just the answer.”
+              </p>
+              <p className="relative mt-2 text-[12.5px] leading-relaxed text-white/50">
+                AI-guided hints, debugging, complexity analysis, visualization and interview practice.
+              </p>
             </div>
           </div>
         </div>
       </div>
     </section>
   );
-}
-
-function MapIcon() {
-  return <Shapes size={16} />;
 }
 
 // ---------------- Roadmap preview ----------------

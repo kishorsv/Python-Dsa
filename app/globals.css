@@ -48,10 +48,47 @@ html {
 body {
   background-color: rgb(var(--bg));
   color: rgb(var(--text));
-  font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif);
+  font-family: var(--font-geist-sans, var(--font-sans, -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif));
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+/* Major numerical statistics — Silkscreen, used sparingly (hero stats only). */
+.font-stats {
+  font-family: var(--font-silkscreen, "Silkscreen", ui-monospace, monospace);
+  letter-spacing: -0.02em;
+}
+
+/* Gentle floating animation for the DSA Mentor orb. */
+@keyframes float-orb {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-7px) scale(1.04);
+  }
+}
+.animate-float-orb {
+  animation: float-orb 6s ease-in-out infinite;
+}
+
+/* Hero glass cards entrance: fade + slight rise + blur-in. */
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+.animate-card-in {
+  animation: card-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 ::selection {

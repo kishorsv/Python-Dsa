@@ -92,6 +92,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   const level = levelFromXp(summary.xp);
 
+  // The landing page is a standalone cinematic experience with its own
+  // glass navigation — render it without the app chrome.
+  if (pathname === "/") return <>{children}</>;
+
   if (!session) {
     if (pathname !== "/") {
       return (

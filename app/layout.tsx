@@ -1,8 +1,12 @@
 import type { Metadata, Viewport } from "next";
+import { GeistSans } from "geist/font/sans";
+import { Silkscreen } from "next/font/google";
 import { AppProvider } from "@/lib/store";
 import { ThemeProvider } from "@/lib/theme";
 import { AppShell } from "@/components/AppShell";
 import "./globals.css";
+
+const silkscreen = Silkscreen({ weight: ["400", "700"], subsets: ["latin"], variable: "--font-silkscreen", display: "swap" });
 
 export const metadata: Metadata = {
   title: "DSA Mastery — Learn Python & Algorithms",
@@ -25,7 +29,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className="dark" suppressHydrationWarning>
-      <body className="min-h-screen antialiased">
+      <body className={`min-h-screen antialiased ${GeistSans.variable} ${silkscreen.variable}`}>
         <ThemeProvider>
           <AppProvider>
             <AppShell>{children}</AppShell>

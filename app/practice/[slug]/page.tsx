@@ -72,25 +72,31 @@ export default function SolverPage() {
     if (!problem || running) return;
     setRunning(true);
     setReview(null);
-    const res = await runAllTests(problem, code, setStatus);
-    setRunResult(res);
-    setTabs("tests");
-    setRunning(false);
-    setStatus("");
+    try {
+      const res = await runAllTests(problem, code, setStatus);
+      setRunResult(res);
+      setTabs("tests");
+    } finally {
+      setRunning(false);
+      setStatus("");
+    }
   };
 
   const submit = async () => {
     if (!problem || running) return;
     setRunning(true);
     setReview(null);
-    const res = await runAllTests(problem, code, setStatus);
-    setRunResult(res);
-    setTabs("tests");
-    setRunning(false);
-    setStatus("");
-    record(res);
-    if (res.passed) {
-      // celebrate
+    try {
+      const res = await runAllTests(problem, code, setStatus);
+      setRunResult(res);
+      setTabs("tests");
+      record(res);
+      if (res.passed) {
+        // celebrate
+      }
+    } finally {
+      setRunning(false);
+      setStatus("");
     }
   };
 

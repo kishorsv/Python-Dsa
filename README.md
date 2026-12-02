@@ -2,6 +2,10 @@
 
 **Learn Python. Think in Algorithms. Crack DSA Interviews.**
 
+🚀 Live Website
+
+Visit: https://python-dsa-eta.vercel.app/
+
 An AI-powered Python + Data Structures & Algorithms learning platform that takes you from your first Python line to interview-ready — one connected journey: **Python → DSA → Patterns → Problems → Visualization → AI Tutor → Revision → Analytics → Company Preparation → Mock Interview**.
 
 ![stack](https://img.shields.io/badge/Next.js%2014-React%20%2B%20TypeScript-000000) ![stack](https://img.shields.io/badge/Tailwind%20CSS-v3-38bdf8) ![stack](https://img.shields.io/badge/Python%20in%20browser-Pyodide-3776AB)
